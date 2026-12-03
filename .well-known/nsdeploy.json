@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tlv_street_stories",
+      "front_man": "street_stories_guide",
+      "aliases": [
+        "tlv_street_stories",
+        "street_stories_guide"
+      ],
+      "url": "tlv_street_stories"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "tlv_street_stories",
+  "front_man": "street_stories_guide",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

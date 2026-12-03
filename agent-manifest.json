@@ -1,0 +1,84 @@
+{
+  "brand": "Tel Aviv Street Stories Assistant",
+  "networks": [
+    {
+      "name": "tlv_street_stories",
+      "front_man": "street_stories_guide",
+      "hocon": "./tlv_street_stories.network.json",
+      "description": "Ask who Tel Aviv's streets are named after, hear their stories in your language, and plan a walk between them.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Who was Eliezer Ben-Yehuda, and how did he bring Hebrew back?",
+        "Which stories are within 500 meters of King George Street?",
+        "Make the Green line my walk and tell me how long it takes.",
+        "Tell me about Shoshana Persitz in Russian.",
+        "Can you book me a guided walking tour for Saturday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tlv_street_stories",
+    "front_man": "street_stories_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tlv_street_stories",
+        "front_man": "street_stories_guide",
+        "aliases": [
+          "tlv_street_stories",
+          "street_stories_guide"
+        ],
+        "url": "tlv_street_stories"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_page_state",
+      "search_stories",
+      "read_story",
+      "find_nearby",
+      "list_walking_lines",
+      "add_to_walk",
+      "remove_from_walk",
+      "use_line_as_walk",
+      "open_story_on_page"
+    ]
+  }
+}

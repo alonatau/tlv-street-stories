@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tel Aviv Street Stories</title>
+  <meta name="description" content="Who are Tel Aviv's streets named after? 103 stories from tlvstreets.com, 8 walking lines, and a walk planner.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="sign" aria-hidden="true">רחוב</span>
+        <div>
+          <h1>Tel Aviv Street Stories</h1>
+          <p class="lede">Who are Tel Aviv's streets named after? 103 people, 8 walking lines, one walk planner. Stories from <a href="https://www.tlvstreets.com/" target="_blank" rel="noopener">tlvstreets.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Find a story">
+      <label for="search" class="label">Search a name or a street (in Hebrew)</label>
+      <input id="search" type="search" placeholder="for example: דיזנגוף, ביאליק, הרצל" autocomplete="off">
+      <div id="lines" class="chips" aria-label="Walking lines"></div>
+      <button id="use-line" class="btn" hidden>Use this line as my walk</button>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the street guide</h2>
+      <p>Ask in any language who a street is named after, what else is nearby, or ask it to plan your walk. It answers only from the stories on tlvstreets.com.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section aria-labelledby="list-h">
+        <div class="list-head">
+          <h2 id="list-h">Stories</h2>
+          <span id="count" class="muted"></span>
+        </div>
+        <section id="story" class="story" hidden aria-live="polite">
+          <div class="story-head">
+            <div>
+              <h2 id="story-title" dir="rtl"></h2>
+              <p id="story-meta" class="muted"></p>
+            </div>
+            <button id="story-close" class="btn small" aria-label="Close story">Close</button>
+          </div>
+          <div id="story-text" class="story-text" dir="rtl" lang="he"></div>
+          <div id="story-links" class="story-links"></div>
+        </section>
+        <div id="stories" class="grid"></div>
+      </section>
+
+      <aside class="side" aria-labelledby="walk-h">
+        <h2 id="walk-h">My walk</h2>
+        <svg id="map" role="img" aria-label="Map of story locations in Tel Aviv. Your walk is the dashed line."></svg>
+        <ol id="walk-list" class="walk"></ol>
+        <p id="walk-meta" class="muted"></p>
+        <div class="row">
+          <a id="walk-directions" class="btn primary" target="_blank" rel="noopener" hidden>Walking directions</a>
+          <button id="clear-walk" class="btn">Clear walk</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Stories, research and walking lines: <a href="https://www.tlvstreets.com/" target="_blank" rel="noopener">tlvstreets.com</a>. Stories are written in Hebrew.</p>
+  </footer>
+</body>
+</html>
