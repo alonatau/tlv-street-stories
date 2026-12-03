@@ -63,7 +63,7 @@ class SiteActions {
   static readStoryAction() {
     return {
       name: "read_story",
-      description: "Read one person's story: facts, map location, videos, connected people, and one part of the full Hebrew article (about 4,500 characters per part; textParts says how many). Answer only from this text, in the visitor's language. Read part 2 or later only if the answer is not in the part you have. Changes nothing on the page.",
+      description: "Read one person's story: facts, map location, videos, connected people, and one part of the full Hebrew article (about 4,500 characters per part; textParts says how many). Answer only from this text, in the visitor's language. Part 1 is almost always enough. Read at most 3 parts per answer, one at a time, never in parallel. Changes nothing on the page.",
       effect: "read",
       inputSchema: {
         type: "object",

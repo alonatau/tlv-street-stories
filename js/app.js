@@ -146,6 +146,12 @@ export class App {
       return { ...facts, part: 0, text: null, note: 'This story has no written article on tlvstreets.com, only the summary and any videos.' };
     }
     if (part < 1 || part > s.parts) return { ok: false, reason: `Part must be between 1 and ${s.parts}.` };
+    const now = Date.now();
+    this.readLog = (this.readLog || []).filter((t) => now - t < 120000);
+    if (this.readLog.length >= 3) {
+      return { ok: false, reason: 'Reading limit reached for this answer. Answer now from the parts you already read, and offer to read more if the visitor asks.' };
+    }
+    this.readLog.push(now);
     let doc = this.textCache.get(id);
     if (!doc) {
       doc = await fetch(new URL(`data/story/${id}.json`, this.base)).then((r) => r.json());
