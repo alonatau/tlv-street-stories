@@ -147,7 +147,7 @@ export class App {
     }
     if (part < 1 || part > s.parts) return { ok: false, reason: `Part must be between 1 and ${s.parts}.` };
     const now = Date.now();
-    this.readLog = (this.readLog || []).filter((t) => now - t < 120000);
+    this.readLog = (this.readLog || []).filter((t) => now - t < 45000);
     if (this.readLog.length >= 3) {
       return { ok: false, reason: 'Reading limit reached for this answer. Answer now from the parts you already read, and offer to read more if the visitor asks.' };
     }
